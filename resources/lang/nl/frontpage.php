@@ -44,4 +44,10 @@ return [
 	'step1' => '<b>Stap 1:</b> Typ uw bericht in het tekstvak bovenaan de pagina en klik op \'Bericht maken\'.',
 	'step2' => '<b>Stap 2:</b> Kopieer de weergegeven link en stuur deze naar de gewenste gesprekspartner - bijvoorbeeld via Facebook of WhatsApp.',
 	'step3' => '<b>Stap 3:</b> Nu klikt de gesprekspartner op de link en kan hij het bericht één keer lezen, omdat het dan zichzelf vernietigt.',
+
+	'headline' => 'Nachricht.co - Het gecodeerde eenrichtingsbericht',
+	'benefitsHeadline' => 'Voordelen van een eenrichtingsbericht',
+	'howToHeadline' => 'Zo verstuurt u een bericht',
+	'illustrationAlt' => 'Onderweg gecodeerde eenrichtingsberichten versturen',
+	'githubButton' => 'Broncode op GitHub',
 ];

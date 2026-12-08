@@ -1,12 +1,7 @@
 @extends('layouts.wireframe')
 
-@section('title')
-    Transport Layer Security (TLS)
-@endsection
-
-@section('metatags')
-    <meta property="og:title" content="Transport Layer Security (TLS) - Nachricht.co"/>
-@endsection
+@section('title', 'Transport Layer Security (TLS)')
+@section('description', 'So schützt Nachricht.co die Verbindung zwischen deinem Gerät und unserem Server mit Transport Layer Security (TLS).')
 
 @section('content')
     <section class="hero is-primary has-text-centered">

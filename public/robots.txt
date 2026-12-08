@@ -11,9 +11,8 @@ Disallow: /b/
 Disallow: /css/
 Disallow: /images/
 Disallow: /js/
-Disallow: /n
-Disallow: /impressum
-Disallow: /datenschutz
+Disallow: /n$
+Disallow: /lang/
 Allow: /
 Allow: /robots.txt
 
@@ -30,4 +29,6 @@ User-Agent: Googlebot
 Allow: /
 
 User-Agent: Facebot
-Disallow: /n
+Disallow: /n$
+
+Sitemap: https://nachricht.co/sitemap.xml

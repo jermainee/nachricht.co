@@ -25,12 +25,17 @@
 
 ## Available languages
 
-* [German](https://nachricht.co/lang/de)
-* [English](https://nachricht.co/lang/en)
-* [Dutch](https://nachricht.co/lang/nl)
-* [Russian](https://nachricht.co/lang/ru)
+| Language | Front page                         | Imprint                                     | Privacy policy                               |
+| -------- | ---------------------------------- | ------------------------------------------- | -------------------------------------------- |
+| German   | [/](https://nachricht.co/)         | [/impressum](https://nachricht.co/impressum) | [/datenschutz](https://nachricht.co/datenschutz) |
+| English  | [/en](https://nachricht.co/en)     | [/en/imprint](https://nachricht.co/en/imprint) | [/en/privacy](https://nachricht.co/en/privacy) |
+| Dutch    | [/nl](https://nachricht.co/nl)     | [/nl/impressum](https://nachricht.co/nl/impressum) | [/nl/privacy](https://nachricht.co/nl/privacy) |
+| Russian  | [/ru](https://nachricht.co/ru)     | [/ru/imprint](https://nachricht.co/ru/imprint) | [/ru/privacy](https://nachricht.co/ru/privacy) |
 
-The language is taken from the session, falling back to the `Accept-Language` header and then to German.
+Translated pages are listed in `App\Support\Locales::PAGES`, declare each other with `hreflang` and remember their
+language in the session. The FAQ only exists in German and is always rendered in German. All other pages, `/` and the
+message pages, use the language chosen by the visitor, else the one their browser prefers most (English if it prefers
+none of ours), else German. The German imprint and privacy policy are the legally binding versions.
 
 ## Tech stack
 
