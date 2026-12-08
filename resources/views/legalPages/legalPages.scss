@@ -1,0 +1,17 @@
+@use "../../scss/variables" as *;
+@use "../../scss/bulma" as *;
+
+.legalPage {
+    overflow-wrap: break-word;
+
+    &__translationNotice {
+        padding: $global-padding * .75 $global-padding;
+        border-left: 4px solid $primary;
+        border-radius: $global-radius;
+        background-color: $white-ter;
+    }
+
+    &__updated {
+        color: $grey;
+    }
+}

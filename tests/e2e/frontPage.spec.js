@@ -30,7 +30,8 @@ test.describe('on mobile', () => {
         await page.click('#mobileLanguageButton');
         await expect(page.locator('#mobileLanguageMenu')).toBeVisible();
 
-        await page.click('#mobileLanguageMenu a[href="/lang/en"]');
+        await page.click('#mobileLanguageMenu a[hreflang="en"]');
+        await expect(page).toHaveURL('/en');
         await expect(page.locator('html')).toHaveAttribute('lang', 'en');
         await expect(page).toHaveTitle('Nachricht.co - The encrypted one-time message');
     });

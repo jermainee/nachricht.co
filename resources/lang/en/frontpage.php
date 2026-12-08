@@ -45,4 +45,9 @@ return [
 	'step2' => '<b>Step 2:</b> Copy the link that is then displayed to you and send it to the person you want to talk to - e.g. via Facebook or WhatsApp.',
 	'step3' => '<b>Step 3:</b> Now the conversation partner clicks on the link and can read the message only once, because it destroys itself thereupon.',
 
+	'headline' => 'Nachricht.co - The encrypted one-time message',
+	'benefitsHeadline' => 'Benefits of a one-time message',
+	'howToHeadline' => 'How to send a message',
+	'illustrationAlt' => 'Sending encrypted one-time messages on the go',
+	'githubButton' => 'View on GitHub',
 ];

@@ -1,12 +1,7 @@
 @extends('layouts.wireframe')
 
-@section('title')
-    Advanced Encryption Standard (AES)
-@endsection
-
-@section('metatags')
-    <meta property="og:title" content="Advanced Encryption Standard (AES) - Nachricht.co"/>
-@endsection
+@section('title', 'Advanced Encryption Standard (AES)')
+@section('description', 'So schützt Nachricht.co deine Einweg-Nachrichten mit dem Advanced Encryption Standard (AES) und 256-Bit-Schlüsseln.')
 
 @section('content')
     <section class="hero is-primary has-text-centered">

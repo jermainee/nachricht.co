@@ -125,6 +125,31 @@ class MessageTest extends TestCase
             ->assertDontSee('<script>alert(1)</script>', false);
     }
 
+    public function testMessagePagesAreKeptOutOfSearchResults()
+    {
+        [$uid, $key] = $this->createMessage(['message' => 'Not for Google']);
+
+        $this->get("/{$uid}_{$key}")
+            ->assertSee('<meta name="robots" content="noindex, nofollow"/>', false)
+            ->assertDontSee('rel="canonical"', false)
+            ->assertDontSee('hreflang="x-default"', false);
+
+        $this->get('/n')
+            ->assertSee('<meta name="robots" content="noindex, nofollow"/>', false)
+            ->assertDontSee('rel="canonical"', false);
+    }
+
+    public function testMessagePagesFollowTheVisitorsLanguage()
+    {
+        [$uid, $key] = $this->createMessage(['message' => 'Hello']);
+
+        $this->withHeader('Accept-Language', 'en-GB,en;q=0.9')
+            ->get("/{$uid}_{$key}")
+            ->assertSee('<html class="has-navbar-fixed-top" lang="en">', false)
+            ->assertSee('<title>Open message - Nachricht.co</title>', false)
+            ->assertSee('<a class="navbar-item" href="/lang/de" hreflang="de" lang="de">', false);
+    }
+
     public function testUnknownMessageRedirectsToFrontPage()
     {
         $this->get('/aaaaaaaaaaaaaaaa_bbbbbbbbbbbbbbbb')->assertRedirect('/');

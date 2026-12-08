@@ -2,37 +2,31 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Locales;
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Picks the language for pages without a language of their own: the one chosen by the visitor,
+ * else the one their browser prefers, else German. Pages with a fixed language override it with
+ * {@see SetLocale}.
+ */
 class Localization
 {
-	private const ACCEPTED_LANGUAGES = [
-		'de',
-		'en',
-        'nl',
-		'ru',
-	];
-
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
-	    if (session()->has('locale')) {
-		    App::setLocale(session()->get('locale'));
+        $locale = session()->get(Locales::SESSION_KEY);
+        if (!Locales::isSupported($locale)) {
+            $locale = Locales::fromBrowser($request) ?? Locales::DEFAULT;
+        }
 
-		    return $next($request);
-	    }
+        App::setLocale($locale);
 
-	    if (!empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
-		    $browserLang = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2);
-		    if (in_array($browserLang, self::ACCEPTED_LANGUAGES)) {
-			    App::setLocale($browserLang);
+        $response = $next($request);
+        $response->headers->set('Content-Language', App::getLocale());
 
-			    return $next($request);
-		    }
-
-		    App::setLocale('en');
-	    }
-
-	    return $next($request);
+        return $response;
     }
 }

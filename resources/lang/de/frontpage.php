@@ -44,4 +44,10 @@ return [
 	'step1' => '<b>Schritt 1:</b> Tippe die gewünschte Nachricht in das Textfeld oben auf der Seite ein und klicke auf \'Nachricht erstellen\'.',
 	'step2' => '<b>Schritt 2:</b> Kopiere den Link, der dir daraufhin angezeigt wird und verschicke ihn an den gewünschten Gesprächspartner - z.B. via Facebook oder WhatsApp.',
 	'step3' => '<b>Schritt 3:</b> Nun klickt der Gesprächspartner auf den Link und kann die Nachricht ein einziges Mal lesen, da diese sich daraufhin selbst zerstört.',
+
+	'headline' => 'Nachricht.co - Die verschlüsselte Einweg-Nachricht',
+	'benefitsHeadline' => 'Vorteile einer Einweg-Nachricht',
+	'howToHeadline' => 'So verschickst du eine Nachricht',
+	'illustrationAlt' => 'Verschlüsselte Einweg-Nachrichten unterwegs versenden',
+	'githubButton' => 'Quellcode auf GitHub',
 ];

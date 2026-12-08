@@ -1,16 +1,7 @@
 @extends('layouts.wireframe')
 
-@section('title')
-    Häufig gestellte Fragen
-@endsection
-
-@section('metatags')
-    <meta name="description" content="Du hast Fragen zu Nachricht.co? Dann findest du hier die am häufigsten gestellen Fragen mit Antworten."/>
-    <meta property="og:title" content="Häufig gestellte Fragen - Nachricht.co"/>
-    <meta property="og:description" content="Du hast Fragen zu Nachricht.co? Dann findest du hier die am häufigsten gestellen Fragen mit Antworten."/>
-    <meta property="og:url" content="https://nachricht.co/faq"/>
-    <meta property="og:image" content=""/>
-@endsection
+@section('title', 'Häufig gestellte Fragen')
+@section('description', 'Du hast Fragen zu Nachricht.co? Hier findest du die am häufigsten gestellten Fragen mit Antworten.')
 
 @section('content')
     <section class="hero is-primary has-text-centered">
