@@ -8,7 +8,7 @@ class PagesTest extends TestCase
 {
     public function testFrontPageUsesGermanByDefault()
     {
-        $this->get('/')
+        $this->withHeader('Accept-Language', '')->get('/')
             ->assertOk()
             ->assertSee('<html class="has-navbar-fixed-top" lang="de">', false)
             ->assertSee('<title>Nachricht.co - Die verschlüsselte Einweg-Nachricht</title>', false)

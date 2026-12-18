@@ -42,7 +42,7 @@ class LegalPagesTest extends TestCase
     }
 
     #[DataProvider('imprints')]
-    public function testImprintNoLongerListsAVatId(string $path)
+    public function testImprintNoLongerListsAVatId(string $path, string $locale, string $title, string $heading)
     {
         $this->get($path)
             ->assertOk()
@@ -68,7 +68,7 @@ class LegalPagesTest extends TestCase
     }
 
     #[DataProvider('privacyPolicies')]
-    public function testPrivacyPolicyOnlyDescribesServicesInUse(string $path)
+    public function testPrivacyPolicyOnlyDescribesServicesInUse(string $path, string $locale, string $title, string $controller)
     {
         $this->get($path)
             ->assertOk()
@@ -97,7 +97,7 @@ class LegalPagesTest extends TestCase
 
     public function testFooterLinksToTheLegalPagesOfTheCurrentLanguage()
     {
-        $this->get('/')
+        $this->withHeader('Accept-Language', '')->get('/')
             ->assertSee('<a href="/datenschutz" title="Datenschutz" class="has-text-grey">Datenschutz</a>', false)
             ->assertSee('<a href="/impressum" title="Impressum" class="has-text-grey">Impressum</a>', false);
 
