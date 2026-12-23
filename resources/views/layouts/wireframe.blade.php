@@ -54,6 +54,7 @@
         <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/appicons/apple-touch-icon-120x120.png" />
         <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/appicons/apple-touch-icon-76x76.png" />
         <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/appicons/apple-touch-icon-152x152.png" />
+        <link rel="icon" type="image/svg+xml" href="/images/appicons/favicon.svg" sizes="any" />
         <link rel="icon" type="image/png" href="/images/appicons/favicon-196x196.png" sizes="196x196" />
         <link rel="icon" type="image/png" href="/images/appicons/favicon-96x96.png" sizes="96x96" />
         <link rel="icon" type="image/png" href="/images/appicons/favicon-32x32.png" sizes="32x32" />
@@ -65,7 +66,7 @@
         <nav class="navbar is-fixed-top" role="navigation" aria-label="{{ __('layout.mainNavigation') }}">
             <div class="navbar-brand">
                 <a class="navbar-item" href="{{ \App\Support\Locales::path('home', $i18n['locale']) }}">
-                    <img src="/images/logo.png" height="25" alt="Nachricht.co"/>
+                    <img src="/images/logo.svg" class="navbar__logo" height="20" alt="Nachricht.co"/>
                 </a>
 
                 <a id="mobileLanguageButton" role="button" class="navbar__mobileLanguage burger" aria-label="{{ __('layout.chooseLanguage') }}" aria-controls="mobileLanguageMenu" aria-expanded="false">
