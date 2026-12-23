@@ -34,7 +34,7 @@ class LocalizationTest extends TestCase
 
     public function testFrontPageWithoutBrowserLanguageIsGerman()
     {
-        $this->get('/')
+        $this->withHeader('Accept-Language', '')->get('/')
             ->assertSee('<html class="has-navbar-fixed-top" lang="de">', false)
             ->assertHeader('Content-Language', 'de');
     }
@@ -50,6 +50,7 @@ class LocalizationTest extends TestCase
     public function testUnsupportedLanguageInTheSessionIsIgnored()
     {
         $this->withSession(['locale' => 'es'])
+            ->withHeader('Accept-Language', '')
             ->get('/')
             ->assertSee('<html class="has-navbar-fixed-top" lang="de">', false);
     }
@@ -61,14 +62,14 @@ class LocalizationTest extends TestCase
 
     public function testLanguageSwitchLeadsToTheTranslatedPage()
     {
-        $this->from('/en')->get('/lang/de')->assertRedirect('/')->assertSessionHas('locale', 'de');
-        $this->from('/impressum')->get('/lang/ru')->assertRedirect('/ru/imprint')->assertSessionHas('locale', 'ru');
-        $this->from('/nl/privacy')->get('/lang/en')->assertRedirect('/en/privacy');
+        $this->from(url('/en'))->get('/lang/de')->assertRedirect('/')->assertSessionHas('locale', 'de');
+        $this->from(url('/impressum'))->get('/lang/ru')->assertRedirect('/ru/imprint')->assertSessionHas('locale', 'ru');
+        $this->from(url('/nl/privacy'))->get('/lang/en')->assertRedirect('/en/privacy');
     }
 
     public function testLanguageSwitchReturnsToPagesWithoutTranslation()
     {
-        $this->from('/faq')->get('/lang/en')->assertRedirect('/faq')->assertSessionHas('locale', 'en');
+        $this->from(url('/faq'))->get('/lang/en')->assertRedirect('/faq')->assertSessionHas('locale', 'en');
     }
 
     public function testLanguageSwitchDoesNotRedirectToOtherSites()
